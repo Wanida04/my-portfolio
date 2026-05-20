@@ -1,0 +1,327 @@
+/* ==========================================================================
+   1. GLOBAL VARIABLES & RESET (ธีม ดำ - ขาว - ฟ้า)
+   ========================================================================== */
+:root {
+    --bg-midnight: #0f172a;   /* สีพื้นหลังหลัก (ดำลึก) */
+    --accent-blue: #3b82f6;   /* สีฟ้าสว่าง (Electric Blue) */
+    --accent-cyan: #06b6d4;   /* สีฟ้าอมเขียว (Cyan) */
+    --text-white: #ffffff;    /* สีขาว */
+    --text-slate: #94a3b8;    /* สีเทา Slate สำหรับตัวหนังสือรอง */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', 'Prompt', sans-serif;
+}
+
+body {
+    background-color: var(--bg-midnight);
+    color: var(--text-white);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Glow Effects */
+.glow-bg {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, rgba(0,0,0,0) 70%);
+    filter: blur(90px);
+    pointer-events: none;
+    z-index: 0;
+}
+.glow-1 { top: 5%; left: 15%; }
+.glow-2 { top: 45%; right: 5%; background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, rgba(0,0,0,0) 70%); }
+
+/* ==========================================================================
+   2. GLASSMORPHISM COMMON STYLE
+   ========================================================================== */
+.glass-card {
+    background: rgba(30, 41, 59, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 24px;
+    padding: 32px;
+}
+
+/* ==========================================================================
+   3. NAVIGATION BAR
+   ========================================================================== */
+.navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 75px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 60px;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+.logo span { color: #a855f7; } /* สีม่วงไฮไลท์เมนูแบบตัวอย่างภาพ */
+
+.nav-links a {
+    color: var(--text-slate);
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+.nav-links a:hover, .nav-links a.active {
+    color: var(--text-white);
+}
+.nav-links a.active {
+    background-color: #a855f7; /* ไฮไลท์สีม่วงแบบสวิตช์ในรูปภาพ */
+    padding: 6px 14px;
+    border-radius: 6px;
+    color: white !important;
+}
+
+/* Layout Wrapper */
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 10;
+}
+
+section { padding: 120px 0 40px 0; }
+
+/* ==========================================================================
+   4. HOME / HERO SECTION STYLE (ถอดแบบความหล่อจากรูปภาพ)
+   ========================================================================== */
+.hero-section {
+    min-height: 85vh;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 60px; /* แบ่งพื้นที่เป็น 3 ส่วน: ข้อความ, รูปภาพ, โซเชียลบาร์ */
+    gap: 30px;
+    align-items: center;
+    position: relative;
+}
+
+/* ฝั่งซ้าย */
+.hero-greeting {
+    font-size: 38px;
+    font-weight: 600;
+    color: var(--text-white);
+    margin-bottom: 5px;
+}
+.hero-greeting span { color: #a855f7; }
+
+.hero-name {
+    font-size: 54px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 15px;
+    line-height: 1.1;
+}
+
+.hero-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #a855f7; /* ใช้สีม่วงขับเน้นหัวข้อรองสไตล์เว็บระดับโปร */
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+}
+
+.hero-description {
+    color: var(--text-slate);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
+
+/* ปุ่มกดควบคุม */
+.hero-actions { display: flex; gap: 15px; }
+.btn {
+    padding: 12px 30px;
+    border-radius: 30px; /* ทรงโค้งมนโมเดิร์นเรียบหรู */
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+.btn-blue { background-color: var(--accent-blue); color: white; }
+.btn-blue:hover { background-color: #2563eb; transform: translateY(-2px); }
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+}
+.btn-outline:hover { background: rgba(255,255,255,0.05); border-color: var(--text-white); }
+
+/* ฝั่งขวา: การจัดวางรูปภาพขนาดใหญ่ */
+.hero-image-wrapper {
+    position: relative;
+    width: fit-content; /* ให้พอดีกับรูป */
+    height: fit-content;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.7);
+}
+
+.hero-img {
+    width: 320px;
+    height: 345px;
+    object-fit: cover;
+    display: block;
+}
+
+/* ปุ่มเล่นวิดีโอกลางรูปภาพ */
+.play-button-overlay {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90px; height: 90px;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: transform 0.3s;
+}
+.play-button-overlay i {
+    color: #0f172a;
+    font-size: 28px;
+    margin-left: 5px; /* ชดเชยจุดศูนย์กลางของลูกศร */
+}
+.play-button-overlay:hover { transform: translate(-50%, -50%) scale(1.08); }
+
+/* ขวาสุด: แถบไอคอนโซเชียลแนวตั้ง */
+.social-sidebar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+.social-sidebar a {
+    color: var(--text-slate);
+    font-size: 20px;
+    transition: color 0.3s;
+}
+.social-sidebar a:hover { color: var(--text-white); }
+
+/* ==========================================================================
+   5. ABOUT & SKILLS STYLE
+   ========================================================================== */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 2.5fr;
+    gap: 40px;
+    align-items: center;
+}
+.profile-avatar {
+    width: 140px; height: 140px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto;
+}
+.profile-avatar i { font-size: 54px; color: white; }
+.about-text h2 { font-size: 28px; margin-bottom: 15px; }
+.about-text p { color: var(--text-slate); line-height: 1.7; margin-bottom: 12px; font-size: 15px; }
+
+.skills-dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 24px;
+}
+.skills-dashboard h3 { font-size: 18px; margin-bottom: 20px; color: var(--accent-blue); }
+
+.skill-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.skill-badge {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+/* Progress Bars */
+.progress-container { margin-bottom: 16px; }
+.progress-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; color: #cbd5e1; }
+.progress-bar { width: 100%; height: 6px; background: rgba(255,255,255,0.06); border-radius: 10px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--accent-cyan); border-radius: 10px; }
+
+/* ==========================================================================
+   6. PROJECTS BENTO GRID STYLE
+   ========================================================================== */
+.section-title { font-size: 28px; margin-bottom: 30px; font-weight: 800; }
+
+.bento-layout {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+}
+
+.project-card {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* ขอบ 1px เรืองแสงสีฟ้าจางๆ ตอนโฮเวอร์ตามบรีฟ (Subtle Glow Border) */
+.project-card:hover {
+    border-color: rgba(59, 130, 246, 0.5);
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px -5px rgba(59, 130, 246, 0.15);
+}
+
+/* ขนาด Bento กล่องควบคุม */
+.bento-7 { grid-column: span 7; }
+.bento-5 { grid-column: span 5; }
+.bento-12 { grid-column: span 12; }
+
+.project-icon {
+    width: 46px; height: 46px;
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent-blue);
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+.project-card h4 { font-size: 19px; margin-bottom: 10px; }
+.project-card p { color: var(--text-slate); font-size: 14px; line-height: 1.6; }
+.click-hint { font-size: 12px; color: var(--accent-blue); margin-top: 24px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+
+/* ==========================================================================
+   7. FOOTER & RESPONSIVE
+   ========================================================================== */
+.site-footer { text-align: center; padding: 50px 0; color: #52525b; font-size: 13px; margin-top: 80px; border-top: 1px solid rgba(255,255,255,0.02); }
+
+@media (max-width: 992px) {
+    .navbar { padding: 0 30px; }
+    .hero-section { grid-template-columns: 1fr; text-align: center; padding-top: 60px; }
+    .hero-image-wrapper { height: 380px; order: -1; /* เอารูปขึ้นก่อนข้อความบนมือถือ */ }
+    .hero-actions { justify-content: center; }
+    .social-sidebar { flex-direction: row; justify-content: center; margin-top: 20px; }
+    .about-grid, .skills-dashboard { grid-template-columns: 1fr; }
+    .bento-7, .bento-5 { grid-column: span 12; }
+}

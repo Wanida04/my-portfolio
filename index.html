@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Prompt:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="glow-bg glow-1"></div>
+    <div class="glow-bg glow-2"></div>
+
+    <nav class="navbar">
+        <div class="logo">Portfolio<span>.</span></div>
+        <div class="nav-links">
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <h2 class="hero-greeting">Hi, I'm<span>_</span></h2>
+                <h1 class="hero-name">Wanida Khinana</h1>
+                <h3 class="hero-title">Information technology (IT)</h3>
+                <p class="hero-description">
+                    <!--มุ่งมั่นพัฒนาระบบดิจิทัลและการจัดการข้อมูลเพื่อความก้าวหน้าขององค์กรอย่างมีประสิทธิภาพ-->
+                </p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn btn-blue">View Projects</a>
+                    <a href="#about" class="btn btn-outline">Download CV</a>
+                </div>
+            </div>
+
+            <div class="hero-image-wrapper">
+                <img src="Pic/profile.jpg" alt="Profile Image" class="hero-img">
+                
+            </div>
+
+        </section>
+
+
+        <section id="about">
+            <div class="glass-card about-grid">
+                <div class="profile-avatar">
+                    <i class="fa-solid fa-user-astronaut"></i>
+                </div>
+                <div class="about-text">
+                    <h2>About Me</h2>
+                    <p>สวัสดีค่ะ ฉันเป็นบัณฑิตจบใหม่คณะเทคโนโลยีสารสนเทศ ที่มีความสนใจในการนำเทคโนโลยีและระบบฐานข้อมูลมาประยุกต์ใช้งานเพื่อแก้ปัญหาในชีวิตจริง</p>
+                    <p>มีประสบการณ์ผ่านการฝึกงานสหกิจศึกษาในตำแหน่ง <strong>Customer Quality Support ณ บริษัท ออโตลิฟ (ประเทศไทย) จำกัด</strong> โดยได้ออกแบบระบบข้อมูล QA Digital Platform ช่วยยกระดับการทำงานเอกสารแบบเดิมขึ้นสู่ระบบคลาวด์</p>
+                </div>
+            </div>
+
+            <div class="skills-dashboard" id="skills">
+                <div class="glass-card">
+                    <h3>Skills</h3>
+                    <div class="skill-tags">
+                        <span class="skill-badge">[HTML]</span>
+                        <span class="skill-badge">[CSS]</span>
+                        <span class="skill-badge">[MySQL(Basic)]</span>
+                        <span class="skill-badge">[SharePoint]</span>
+                        <span class="skill-badge">[Power Bi]</span>
+                        <span class="skill-badge">[Microsoft Office]</span>
+                        <span class="skill-badge">[Canva]</span>
+                        <span class="skill-badge">[Figma]</span>
+                    </div>
+                </div>    
+            </div>
+        </section>
+
+
+        <section id="projects">
+            <h2 class="section-title">Projects</h2>
+            
+            <div class="bento-layout">
+                <a href="https://canva.link/082hzmo8axzm3db" target="_blank" class="glass-card project-card bento-7">
+                    <div>
+                        <div class="project-icon"><i class="fa-solid fa-box-tissue"></i></div>
+                        <h4>Project Intern</h4>
+                        <p>การพัฒนาระบบแพลตฟอร์มเว็บไซต์แผนกควบคุมคุณภาพกรณีศึกษา บริษัท ออโตลิฟ (ประเทศไทย) จำกัด</p>
+                    </div>
+                    <div class="click-hint">ดูสไลด์นำเสนองาน <i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                </a>
+
+               <!-- <a href="https://your-web-project-link.com" target="_blank" class="glass-card project-card bento-5">
+                    <div>
+                        <div class="project-icon"><i class="fa-solid fa-laptop-medical"></i></div>
+                        <h4>Front End</h4>
+                        <p>เว็บไซต์ขายรองเท้า</p>
+                    </div>
+                    <div class="click-hint">เข้าชมเว็บไซต์โปรเจกต์ <i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                </a>-->
+
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Portfolio. All Rights Reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
